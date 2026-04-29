@@ -45,9 +45,8 @@ class FurthestFromAnchorGivePolicy(Policy):
             # Tiebreak: prefer non-spades (spades=0; non-spades=1 wins as smaller? we want non-spades first)
             # We want to PREFER non-spades, i.e. give non-spades. So spades gets a higher (worse) key value.
             spade_pen = 1 if card.suit == SPADES else 0
-            # Tiebreak further: prefer suits where we have MORE cards (offload less-invested... wait,
-            # plan says "prefer a card in a suit where you have more cards"). Negate count so larger
-            # counts sort first.
+            # Tiebreak further: prefer suits where we have MORE cards
+            # since we want to offload less-invested cards first
             count_pref = -suit_counts[card.suit]
             return (distance, spade_pen, count_pref)
 
